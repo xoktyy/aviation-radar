@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADAR — Aviation Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+            <div>
+                <h1>RADAR<span>.</span></h1>
+                <small>AVIATION TRACKING SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <div class="clock" id="clock">00:00:00</div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="radar-section">
+            <div class="section-heading">
+                <div>
+                    <h2>TACTICAL RADAR</h2>
+                    <p>LIVE AIRSPACE MONITORING</p>
+                </div>
+                <span class="live-label">● LIVE</span>
+            </div>
+
+            <div class="radar-container">
+                <div class="radar">
+                    <div class="radar-circle circle-1"></div>
+                    <div class="radar-circle circle-2"></div>
+                    <div class="radar-circle circle-3"></div>
+                    <div class="crosshair horizontal"></div>
+                    <div class="crosshair vertical"></div>
+                    <div class="radar-sweep"></div>
+                    <div class="radar-center"></div>
+                </div>
+
+                <div class="radar-coordinates">
+                    <span>RANGE: 250 KM</span>
+                    <span>MODE: ACTIVE</span>
+                </div>
+            </div>
+
+            <div class="radar-footer">
+                <div><span class="legend-dot"></span> DETECTED</div>
+                <div>FREQUENCY: 2.4 GHz</div>
+                <div>SCAN: 360°</div>
+            </div>
+        </section>
+
+        <aside class="info-section">
+            <div class="section-heading">
+                <div>
+                    <h2>AIRCRAFT DATA</h2>
+                    <p>SELECTED CONTACT</p>
+                </div>
+            </div>
+
+            <div class="aircraft-card">
+                <div class="aircraft-top">
+                    <span>SELECTED CONTACT</span>
+                    <span class="contact-status">TRACKED</span>
+                </div>
+
+                <h2 id="aircraft-name">NO CONTACT</h2>
+                <p class="aircraft-type">AIRCRAFT</p>
+
+                <div class="data-grid">
+                    <div class="data-item">
+                        <small>SPEED</small>
+                        <strong id="speed">- <small>KM/H</small></strong>
+                    </div>
+                    <div class="data-item">
+                        <small>ALTITUDE</small>
+                        <strong id="altitude">- <small>M</small></strong>
+                    </div>
+                    <div class="data-item">
+                        <small>HEADING</small>
+                        <strong id="heading">-°</strong>
+                    </div>
+                    <div class="data-item">
+                        <small>CALLSIGN</small>
+                        <strong id="callsign">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-card">
+                <h3>SYSTEM INFORMATION</h3>
+                <div class="system-row">
+                    <span>Radar status</span>
+                    <strong>OPERATIONAL</strong>
+                </div>
+                <div class="system-row">
+                    <span>Tracking mode</span>
+                    <strong>CONTINUOUS</strong>
+                </div>
+                <div class="system-row">
+                    <span>Data source</span>
+                    <strong>ADS-B / OPENSKY</strong>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <section class="map-section">
+        <div class="section-heading">
+            <div>
+                <h2>GEOGRAPHICAL RADAR</h2>
+                <p id="map-subtitle">SARATOV AIRSPACE MAP</p>
+            </div>
+            <span class="live-label">● LIVE</span>
+        </div>
+
+        <div class="mode-switch">
+            <button id="mode-world" class="mode-button">WORLDWIDE</button>
+            <button id="mode-saratov" class="mode-button active">SARATOV</button>
+        </div>
+
+        <div id="map"></div>
+    </section>
+
+    <section class="contacts-section">
+        <div class="section-heading">
+            <div>
+                <h2>DETECTED CONTACTS</h2>
+                <p>OBJECT TRACKING DATABASE</p>
+            </div>
+            <span class="contact-count" id="contact-count">0 CONTACTS</span>
+        </div>
+
+        <div class="contacts-table">
+            <div class="table-row table-header">
+                <span>ID</span>
+                <span>AIRCRAFT</span>
+                <span>CALLSIGN</span>
+                <span>SPEED</span>
+                <span>ALTITUDE</span>
+                <span>STATUS</span>
+            </div>
+
+            <div id="contacts-body"></div>
+        </div>
+    </section>
+
+    <footer>
+        <span>RADAR SYSTEM v1.0</span>
+        <span>AVIATION MONITORING INTERFACE</span>
+        <span>ALL SYSTEMS NORMAL</span>
+    </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
