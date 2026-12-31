@@ -1,9 +1,18 @@
 
-from flask import Flask, jsonify, send_from_directory, request
-import requests
+import os
 import time
+import requests
 
-app = Flask(__name__, static_folder="..", static_url_path="")
+from flask import Flask, jsonify, send_from_directory, request
+
+# Папка, в которой находится server.py
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    static_folder=BASE_DIR,
+    static_url_path=""
+)
 
 SARATOV = {
     "lamin": 50.8,
@@ -19,6 +28,7 @@ RADIUS_NM = 100
 CACHE_SECONDS = 60
 cache = {}
 
+
 def inside_area(lat, lon):
     return (
         lat is not None
@@ -30,7 +40,6 @@ def inside_area(lat, lon):
 
 def get_opensky(world=False):
     url = "https://opensky-network.org/api/states/all"
-
     params = None if world else SARATOV
 
     response = requests.get(
@@ -108,10 +117,12 @@ def get_adsblol():
             altitude = raw_altitude * 0.3048
         elif not on_ground:
             geom = plane.get("alt_geom")
+
             if isinstance(geom, (int, float)):
                 altitude = geom * 0.3048
 
         speed_knots = plane.get("gs")
+
         velocity = (
             speed_knots * 0.514444
             if isinstance(speed_knots, (int, float))
@@ -142,7 +153,7 @@ def load_aircraft(mode):
 
     world = mode == "world"
 
-    # OpenSky: мировой поиск или Саратов
+    # OpenSky
     try:
         opensky = get_opensky(world=world)
         merged.update(opensky)
@@ -152,7 +163,7 @@ def load_aircraft(mode):
         source_status["OpenSky"] = "ERROR"
         print("OpenSky error:", error)
 
-    # adsb.lol: используем региональный поиск
+    # adsb.lol
     if not world:
         try:
             adsblol = get_adsblol()
@@ -167,6 +178,7 @@ def load_aircraft(mode):
 
                     merged[hex_id]["on_ground"] = plane["on_ground"]
                     merged[hex_id]["source"] = "OpenSky + adsb.lol"
+
                 else:
                     merged[hex_id] = plane
 
@@ -192,11 +204,13 @@ def load_aircraft(mode):
     }
 
 
+# Главная страница
 @app.route("/")
 def index():
-    return send_from_directory("..", "index.html")
+    return send_from_directory(BASE_DIR, "index.html")
 
 
+# API самолётов
 @app.route("/api/aircraft")
 def aircraft():
     mode = request.args.get("mode", "saratov").lower()
@@ -223,7 +237,7 @@ def aircraft():
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
-        port=8000,
-        debug=True
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8000)),
+        debug=False
     )
