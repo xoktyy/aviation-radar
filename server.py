@@ -3,9 +3,8 @@ import os
 import time
 import requests
 
-from flask import Flask, jsonify, send_from_directory, request
+from flask import Flask, jsonify, send_from_directory, request, redirect
 
-# Папка, в которой находится server.py
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(
@@ -153,7 +152,6 @@ def load_aircraft(mode):
 
     world = mode == "world"
 
-    # OpenSky
     try:
         opensky = get_opensky(world=world)
         merged.update(opensky)
@@ -163,7 +161,6 @@ def load_aircraft(mode):
         source_status["OpenSky"] = "ERROR"
         print("OpenSky error:", error)
 
-    # adsb.lol
     if not world:
         try:
             adsblol = get_adsblol()
@@ -207,7 +204,7 @@ def load_aircraft(mode):
 # Главная страница
 @app.route("/")
 def index():
-    return send_from_directory(BASE_DIR, "index.html")
+    return redirect("/index.html")
 
 
 # API самолётов
